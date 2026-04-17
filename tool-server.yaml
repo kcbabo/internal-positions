@@ -1,0 +1,16 @@
+apiVersion: kagent.dev/v1alpha1
+kind: MCPServer
+metadata:
+  name: internal-positions
+  namespace: default
+spec:
+  deployment:
+    args:
+    - src/main.py
+    cmd: python
+    env:
+      KAGENT_NAMESPACE: default
+    image: docker.io/kcbabo/internal-positions:0.1.0
+    port: 3000
+  stdioTransport: {}
+  transportType: stdio
